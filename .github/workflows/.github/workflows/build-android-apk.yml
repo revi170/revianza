@@ -1,0 +1,87 @@
+node_modules/
+android/
+dist/
+.DS_Store
+*.log
+
+import type { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  appId: 'com.rvproject.streetmusical',
+  appName: 'RV PROJECT STREET MUSICAL',
+  webDir: 'www',
+  server: {
+    androidScheme: 'https'
+  },
+  android: {
+    backgroundColor: '#05070d',
+    allowMixedContent: true,
+    captureInput: true
+  }
+};
+
+export default config;
+
+{
+  "name": "rv-project-street-musical",
+  "version": "21.0.0",
+  "description": "RV PROJECT STREET MUSICAL native Android WebView app using Capacitor",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android",
+    "open": "npx cap open android",
+    "build": "npx cap build android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}
+# RV PROJECT STREET MUSICAL V21 - Capacitor Android
+
+Ini versi selain PWA dan selain MIT App Inventor.
+
+## Konsep
+- HTML/CSS/JS tetap dipakai sebagai mesin player.
+- Dibungkus memakai Capacitor Android.
+- Hasil akhirnya APK native Android.
+- Saat dibuka dari APK, tidak ada address bar/browser toolbar seperti Chrome/Brave.
+- File audio tetap disimpan dengan IndexedDB di dalam WebView aplikasi.
+
+## Cara build paling mudah tanpa Android Studio: GitHub Actions
+
+1. Buat repository baru di GitHub.
+2. Upload semua isi folder ini ke repository.
+3. Buka tab `Actions`.
+4. Pilih workflow `Build Android APK`.
+5. Klik `Run workflow`.
+6. Setelah selesai, buka hasil `Artifacts`.
+7. Download `RV_PROJECT_STREET_MUSICAL_DEBUG_APK`.
+8. Install `app-debug.apk` di HP.
+
+## Cara build pakai laptop
+
+Install Node.js dulu, lalu jalankan:
+
+```bash
+npm install
+npx cap add android
+npx cap sync android
+npx cap open android
+```
+
+Setelah Android Studio terbuka:
+
+```txt
+Build > Build Bundle(s) / APK(s) > Build APK(s)
+```
+
+## Catatan penting
+- Ini bukan PWA install dari browser.
+- Ini bukan App Inventor.
+- Ini APK native wrapper berbasis Capacitor.
+- Browser bar akan hilang karena app berjalan di Android WebView native.
+- Tombol BT tetap tidak bisa membuka pengaturan Bluetooth langsung dari web, tetapi audio keluar ke speaker Bluetooth kalau speaker sudah tersambung dari pengaturan HP.
